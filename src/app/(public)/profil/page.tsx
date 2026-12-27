@@ -1,35 +1,35 @@
 import type { Metadata } from "next";
-import { Building2 } from "lucide-react";
 import { PageHeader, LinkCard, SectionHeading } from "@/components/public/page-elements";
-import { getPublishedOfficials, getPublishedVillageProfile } from "@/services/public-content";
+import { getPublishedVillageProfile } from "@/services/public-content";
 
 export const metadata: Metadata = {
   title: "Profil Desa",
   description: "Profil Desa Dirgahayu, Kecamatan Kadipaten, Kabupaten Tasikmalaya.",
 };
 
-const fallbackPhotos: Record<string, string> = {
-  "Kepala Desa": "/images/aparatur/kades.jpg",
-  "Sekretaris Desa": "/images/aparatur/sekdes.jpg",
-};
+const kaur = [
+  { position: "Kaur Keuangan", name: "Rini Suryani" },
+  { position: "Kaur Perencanaan", name: "Ida Siti So'idah" },
+  { position: "Kaur TU dan Umum", name: "Ina Yasni Lestari" },
+];
 
-function getOfficialPhoto(official: { positionTitle: string; [key: string]: unknown }) {
-  const dbPhoto = official.photoUrl;
-  if (typeof dbPhoto === "string" && dbPhoto.trim().length > 0) {
-    return dbPhoto;
-  }
-  return fallbackPhotos[official.positionTitle] ?? null;
-}
+const kasi = [
+  { position: "Kasi Pemerintahan", name: "Dany Somantika" },
+  { position: "Kasi Kesejahteraan", name: "Sandhy Budhy Utama" },
+  { position: "Kasi Pelayanan", name: "Jajang Taryana" },
+];
+
+const kadus = [
+  { position: "Kadus Palumbungan", name: "Hendi" },
+  { position: "Kadus Trowek", name: "Deni" },
+  { position: "Kadus Gekbrong", name: "Ai Nining" },
+  { position: "Kadus Cijotang", name: "Annisa Rahayu" },
+  { position: "Kadus Cipeusing", name: "Risma" },
+  { position: "Kadus Cilongkeang", name: "Yaya Rohana" },
+];
 
 export default async function ProfilPage() {
-  const [profile, officials] = await Promise.all([
-    getPublishedVillageProfile(),
-    getPublishedOfficials(),
-  ]);
-
-  const apparatus = officials.filter((official) =>
-    ["Kepala Desa", "Sekretaris Desa"].includes(official.positionTitle),
-  );
+  const profile = await getPublishedVillageProfile();
 
   const sections = [
     {
@@ -94,47 +94,52 @@ export default async function ProfilPage() {
             title="Aparatur Desa Dirgahayu"
             description="Kenali aparatur yang melayani masyarakat dan menjalankan pemerintahan desa."
           />
-          <div className="grid max-w-2xl gap-6 sm:grid-cols-2">
-            {apparatus.map((official) => {
-              const photoSrc = getOfficialPhoto(official);
-              const isLeader = official.positionTitle === "Kepala Desa";
+          <div className="flex flex-col items-center">
+            <article className="w-full max-w-sm overflow-hidden rounded-2xl border border-[#dce5dc] bg-white shadow-[0_14px_36px_rgba(21,63,45,0.09)] sm:flex sm:max-w-xl sm:items-center">
+              <div className="relative aspect-[4/3] w-full bg-[#edf2eb] sm:aspect-square sm:w-44 sm:shrink-0">
+                <img src="/images/pejabat/asep-budi-wahyudin.jpeg" alt="Asep Budi Wahyudin, Kepala Desa Dirgahayu" className="size-full object-cover object-top" />
+              </div>
+              <div className="p-5 text-center sm:flex-1">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-secondary">Kepala Desa</p>
+                <h3 className="font-heading mt-1.5 text-xl font-semibold text-[#153f2d]">Asep Budi Wahyudin</h3>
+              </div>
+            </article>
 
-              return (
-                <article
-                  key={official.id}
-                  className="group overflow-hidden rounded-3xl border border-[#dce5dc] bg-white shadow-[0_18px_45px_rgba(21,63,45,0.08)] transition-transform duration-200 hover:-translate-y-1"
-                >
-                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#edf2eb]">
-                    {photoSrc ? (
-                      <img
-                        src={photoSrc}
-                        alt={`${official.positionTitle} - ${official.fullName}`}
-                        className="size-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                      />
-                    ) : (
-                      <div className="flex size-full items-center justify-center text-primary/40">
-                        <Building2 size={48} strokeWidth={1.5} aria-hidden="true" />
-                      </div>
-                    )}
+            <div className="h-8 w-px bg-[#b8c9b9]" aria-hidden="true" />
+            <article className="w-full max-w-md rounded-xl border border-[#cbd9cc] bg-[#e8ede4] px-5 py-4 text-center">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-secondary">Sekretaris Desa</p>
+              <h3 className="font-heading mt-1 text-lg font-semibold text-[#153f2d]">Dewi Rosmawati</h3>
+            </article>
 
-                    {isLeader && (
-                      <span className="absolute left-3 top-3 rounded-full border border-[#e0bd61] bg-[#e0bd61] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#153f2d] shadow-sm">
-                        Kepala Desa
-                      </span>
-                    )}
+            <div className="h-8 w-px bg-[#b8c9b9]" aria-hidden="true" />
+            <div className="grid w-full gap-8 lg:grid-cols-2">
+              {[{ title: "Kepala Urusan", people: kaur }, { title: "Kepala Seksi", people: kasi }].map((group) => (
+                <section key={group.title} className="rounded-2xl border border-[#dce5dc] bg-[#f7f8f4] p-4 sm:p-5">
+                  <h3 className="mb-4 text-center text-xs font-bold uppercase tracking-[0.16em] text-secondary">{group.title}</h3>
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    {group.people.map((person) => (
+                      <article key={person.position} className="rounded-xl border border-[#dce5dc] bg-white px-3 py-4 text-center">
+                        <p className="text-[10px] font-bold uppercase leading-4 tracking-[0.08em] text-secondary">{person.position}</p>
+                        <p className="font-heading mt-2 text-sm font-semibold leading-5 text-[#153f2d]">{person.name}</p>
+                      </article>
+                    ))}
                   </div>
+                </section>
+              ))}
+            </div>
 
-                  <div className="p-5 text-center">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-secondary">
-                      {official.positionTitle}
-                    </p>
-                    <h3 className="font-heading mt-1.5 text-lg font-semibold text-[#153f2d]">
-                      {official.fullName}
-                    </h3>
-                  </div>
-                </article>
-              );
-            })}
+            <div className="h-8 w-px bg-[#b8c9b9]" aria-hidden="true" />
+            <section className="w-full rounded-2xl border border-[#dce5dc] bg-[#f7f8f4] p-4 sm:p-5">
+              <h3 className="mb-4 text-center text-xs font-bold uppercase tracking-[0.16em] text-secondary">Kepala Dusun</h3>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {kadus.map((person) => (
+                  <article key={person.position} className="rounded-xl border border-[#dce5dc] bg-white px-4 py-4 text-center">
+                    <p className="text-[10px] font-bold uppercase leading-4 tracking-[0.08em] text-secondary">{person.position}</p>
+                    <p className="font-heading mt-2 text-sm font-semibold leading-5 text-[#153f2d]">{person.name}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
           </div>
         </section>
       </div>
