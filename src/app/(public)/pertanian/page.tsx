@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Sprout, Users } from "lucide-react";
 import { PageHeader, SectionHeading, EmptyState } from "@/components/public/page-elements";
+import { DusunGardenCarousel } from "@/components/public/dusun-garden-carousel";
 import { getPublishedAgricultureGallery, getPublishedDusuns, getPublishedOfficials, getPublishedPotentials } from "@/services/public-content";
 
 export const metadata: Metadata = { title: "Potensi Desa", description: "Informasi pertanian dan potensi kelompok tani Desa Dirgahayu." };
@@ -31,6 +32,11 @@ export default async function PertanianPage() {
         <section className="mb-16">
           <SectionHeading eyebrow="Dokumentasi" title="Galeri pertanian dan kelompok tani" description="Dokumentasi Kelompok KKN 76 dengan ketua kelompok tani." />
           {gallery.length ? <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{gallery.map((photo) => <figure key={photo.id} tabIndex={0} className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#dce5d8] outline-none focus-visible:ring-4 focus-visible:ring-accent"><Image src={photo.imagePath} alt={photo.altText} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-105 group-focus:scale-105" /><div className="absolute inset-0 bg-gradient-to-t from-[#10291e]/90 via-[#10291e]/15 to-transparent opacity-75 transition-opacity group-hover:opacity-100 group-focus:opacity-100" /><figcaption className="absolute inset-x-0 bottom-0 translate-y-2 p-5 text-white opacity-90 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus:translate-y-0 group-focus:opacity-100"><span className="mb-2 inline-flex rounded-full bg-white/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white">Dusun {photo.dusun}</span><p className="text-sm font-semibold leading-6">{photo.caption}</p></figcaption></figure>)}</div> : <EmptyState title="Foto potensi desa belum ditambahkan" description="Galeri siap menampilkan foto pertanian dan kegiatan kelompok tani setelah dokumentasinya tersedia." icon="question" />}
+        </section>
+
+        <section className="mb-16">
+          <SectionHeading eyebrow="Dokumentasi kebun" title="Kebun di setiap dusun" description="Ruang dokumentasi untuk memperkenalkan kebun dan hasil pertanian dari setiap dusun." />
+          <DusunGardenCarousel dusuns={dusuns} />
         </section>
 
       </div>
