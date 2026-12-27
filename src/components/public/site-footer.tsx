@@ -78,11 +78,11 @@ export async function SiteFooter() {
 
             <li>
               <a
-                href="mailto:dirgahayukadipaten@gmail.com"
+                href="mailto:digahayukadipaten@gmail.com"
                 className="flex min-w-0 items-start gap-2 break-words !text-white/80 transition-colors hover:!text-[#e0bd61]"
               >
                 <GmailIcon className="mt-0.5 size-4 shrink-0" />
-                <span className="min-w-0 break-all">dirgahayukadipaten@gmail.com</span>
+                <span className="min-w-0 break-all">digahayukadipaten@gmail.com</span>
               </a>
             </li>
 

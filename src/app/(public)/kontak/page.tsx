@@ -57,11 +57,11 @@ export default async function KontakPage() {
                 </a>
               )}
               <a
-                href="mailto:dirgahayukadipaten@gmail.com"
+                href="mailto:digahayukadipaten@gmail.com"
                 className="mt-3 inline-flex min-w-0 items-start gap-2 break-all text-sm font-medium text-white underline decoration-white/40 underline-offset-4 transition-colors hover:text-[#e6c773]"
               >
                 <GmailIcon className="size-4 shrink-0" />
-                dirgahayukadipaten@gmail.com
+                digahayukadipaten@gmail.com
               </a>
               {profile?.officialWhatsapp && (
                 <p className="mt-2 text-sm text-white/80">
