@@ -37,7 +37,7 @@ const gardenPhotosByDusun: Record<string, { crop: string; file: string }[]> = {
   ],
   cijotang: [
     { crop: "Cabai", file: "cijotang cabai (1).JPG" },
-    { crop: "Cabai", file: "cijotang cabai (2).JPG" },
+    { crop: "Buncis", file: "cijotang buncis (1).JPG" },
     { crop: "Kopi", file: "cijotang kopi (1).JPG" },
     { crop: "Kopi", file: "cijotang kopi (2).JPG" },
   ],

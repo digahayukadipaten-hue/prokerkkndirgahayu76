@@ -84,6 +84,7 @@ export default async function DusunDetailPage({ params }: DusunPageProps) {
         <SectionHeading eyebrow="Dokumentasi" title={`Galeri ${name}`} description="Dokumentasi Kelompok KKN 76 di dusun." />
         <DusunGalleryCarousel
           dusunName={dusun.name}
+          showSwipeHint={dusun.slug !== "gebrong"}
           photos={dusun.gallery.map((photo) => ({
             ...photo,
             imagePath: getPublicMediaUrl(photo.imagePath),

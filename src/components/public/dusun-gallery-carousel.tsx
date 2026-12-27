@@ -11,9 +11,11 @@ type GalleryPhoto = {
 export function DusunGalleryCarousel({
   dusunName,
   photos,
+  showSwipeHint = true,
 }: {
   dusunName: string;
   photos: GalleryPhoto[];
+  showSwipeHint?: boolean;
 }) {
   if (photos.length === 0) {
     return (
@@ -58,7 +60,7 @@ export function DusunGalleryCarousel({
           </figure>
         ))}
       </div>
-      <p className="mt-2 text-xs text-muted">Geser ke samping untuk melihat foto lainnya.</p>
+      {showSwipeHint && <p className="mt-2 text-xs text-muted">Geser ke samping untuk melihat foto lainnya.</p>}
     </div>
   );
 }
