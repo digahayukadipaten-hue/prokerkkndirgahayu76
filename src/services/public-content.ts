@@ -126,7 +126,7 @@ const villageProfile: Profile = {
   occupationCounts: [{ name: "PNS/TNI/Polri", count: 15 }, { name: "Karyawan", count: 75 }, { name: "Buruh", count: 881 }, { name: "Petani/pekebun", count: 727 }, { name: "Peternakan", count: 54 }, { name: "Wiraswasta", count: 457 }, { name: "Pelajar/mahasiswa", count: 1510 }, { name: "Belum bekerja", count: 1449 }],
   facilities: [{ category: "Pendidikan", name: "TK/PAUD", count: 5 }, { category: "Pendidikan", name: "Sekolah dasar", count: 4 }, { category: "Pendidikan", name: "SLTP sederajat", count: 1 }, { category: "Pendidikan", name: "SLTA sederajat", count: null }, { category: "Kesehatan", name: "Posyandu", count: 6 }, { category: "Kesehatan", name: "Bidan", count: 1 }, { category: "Kesehatan", name: "Mantri kesehatan", count: 2 }, { category: "Keagamaan", name: "Masjid", count: 12 }, { category: "Keagamaan", name: "Musala", count: 33 }, { category: "Keagamaan", name: "Pesantren", count: 1 }, { category: "Umum", name: "Jalan", count: 9, unit: "km" }, { category: "Umum", name: "Jembatan", count: 6 }, { category: "Umum", name: "TPU", count: 7 }, { category: "Umum", name: "Irigasi", count: null }],
   businessCounts: [{ name: "Warung", count: 91 }, { name: "Warung kelontongan", count: 8 }, { name: "Bengkel", count: 2 }, { name: "Material", count: 1 }, { name: "Home industri", count: 9 }, { name: "POM mini", count: 6 }, { name: "Fotokopi", count: 2 }, { name: "Huller/penggilingan padi", count: 4 }],
-  agriculturalProducts: ["Kopi arabika", "Cabai", "Jagung"],
+  agriculturalProducts: ["Kopi", "Cabai", "Jagung"],
 };
 
 export async function getPublishedVillageProfile(): Promise<Profile> { return villageProfile; }
