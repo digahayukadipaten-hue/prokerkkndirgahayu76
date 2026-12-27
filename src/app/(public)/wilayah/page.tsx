@@ -14,7 +14,7 @@ export default async function WilayahPage() {
         <h2 className="font-heading mt-3 text-3xl font-semibold tracking-[-0.045em] text-[#183d2c] sm:text-4xl">Enam dusun, satu desa yang saling terhubung.</h2>
         <p className="mt-3 text-sm leading-7 text-muted">Jelajahi informasi wilayah dan punduh setiap dusun di Desa Dirgahayu.</p>
       </div>
-      {profile && <dl className="mb-8 grid max-w-2xl grid-cols-3 gap-3">{[{ label: "Kedusunan", value: dusuns.length }, { label: "RW", value: profile.rwTotal }, { label: "RT", value: profile.rtTotal }].map((item) => <div className="rounded-xl border border-border bg-surface p-4" key={item.label}><dd className="text-2xl font-semibold text-primary">{item.value}</dd><dt className="mt-1 text-xs text-muted">{item.label}</dt></div>)}</dl>}
+      {profile && <dl className="mb-8 grid max-w-2xl grid-cols-3 gap-2 sm:gap-3">{[{ label: "Kedusunan", value: dusuns.length }, { label: "RW", value: profile.rwTotal }, { label: "RT", value: profile.rtTotal }].map((item) => <div className="min-w-0 rounded-xl border border-border bg-surface p-3 sm:p-4" key={item.label}><dd className="text-xl font-semibold text-primary sm:text-2xl">{item.value}</dd><dt className="mt-1 text-[11px] text-muted sm:text-xs">{item.label}</dt></div>)}</dl>}
       <DusunDirectory dusuns={dusuns} />
     </div>
   </>;

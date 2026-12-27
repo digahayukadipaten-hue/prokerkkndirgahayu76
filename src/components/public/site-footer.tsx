@@ -7,6 +7,7 @@ import {
   Phone,
 } from "lucide-react";
 import { VillageBrand } from "@/components/brand/village-brand";
+import { GmailIcon } from "@/components/brand/gmail-icon";
 import { getPublishedVillageProfile } from "@/services/public-content";
 
 const navLinks = [
@@ -74,6 +75,16 @@ export async function SiteFooter() {
                 </a>
               </li>
             )}
+
+            <li>
+              <a
+                href="mailto:dirgahayukadipaten@gmail.com"
+                className="flex min-w-0 items-start gap-2 break-words !text-white/80 transition-colors hover:!text-[#e0bd61]"
+              >
+                <GmailIcon className="mt-0.5 size-4 shrink-0" />
+                <span className="min-w-0 break-all">dirgahayukadipaten@gmail.com</span>
+              </a>
+            </li>
 
             {profile?.officialWhatsapp && (
               <li>

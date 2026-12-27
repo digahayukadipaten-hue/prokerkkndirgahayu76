@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Clock, MapPin, Phone } from "lucide-react";
 import { PageHeader } from "@/components/public/page-elements";
+import { GmailIcon } from "@/components/brand/gmail-icon";
 import { getPublishedVillageProfile } from "@/services/public-content";
 
 export const metadata: Metadata = {
@@ -55,6 +56,13 @@ export default async function KontakPage() {
                   Sekretaris Desa (Ibu Dewi): {profile.officePhone}
                 </a>
               )}
+              <a
+                href="mailto:dirgahayukadipaten@gmail.com"
+                className="mt-3 inline-flex min-w-0 items-start gap-2 break-all text-sm font-medium text-white underline decoration-white/40 underline-offset-4 transition-colors hover:text-[#e6c773]"
+              >
+                <GmailIcon className="size-4 shrink-0" />
+                dirgahayukadipaten@gmail.com
+              </a>
               {profile?.officialWhatsapp && (
                 <p className="mt-2 text-sm text-white/80">
                   WhatsApp resmi: {profile.officialWhatsapp}

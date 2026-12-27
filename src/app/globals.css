@@ -41,6 +41,7 @@ html {
 body {
   min-height: 100vh;
   margin: 0;
+  overflow-x: clip;
 }
 
 button,
@@ -68,7 +69,7 @@ button {
 }
 
 .container-page {
-  width: min(100% - 2.5rem, 1200px);
+  width: min(100% - 2rem, 1200px);
   margin-inline: auto;
 }
 
@@ -79,5 +80,11 @@ button {
 @media (min-width: 768px) {
   .container-page {
     width: min(100% - 4rem, 1200px);
+  }
+}
+
+@media (max-width: 380px) {
+  .container-page {
+    width: min(100% - 1.5rem, 1200px);
   }
 }

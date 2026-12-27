@@ -100,7 +100,7 @@ export default async function HomePage() {
               <span className="h-px w-10 bg-[#d4b875]" />
               Website Resmi Desa Dirgahayu
             </p>
-            <h1 className="font-heading max-w-4xl text-[clamp(3rem,6vw,6rem)] font-semibold leading-[0.98] tracking-[-0.075em]">
+            <h1 className="font-heading max-w-4xl text-[clamp(2.5rem,6vw,6rem)] font-semibold leading-[0.98] tracking-[-0.075em]">
               Tumbuh bersama,
               <br />
               <span className="text-[#d7dfd1]">membangun Dirgahayu.</span>
@@ -138,7 +138,7 @@ export default async function HomePage() {
       </section>
 
       {/* INTRODUCTION */}
-      <section id="jelajahi" className="scroll-mt-20 bg-[#f1f2ec] py-20 sm:py-28">
+      <section id="jelajahi" className="scroll-mt-20 bg-[#f1f2ec] py-14 sm:py-20 lg:py-28">
         <div className="container-page grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
           <div>
             <SectionLabel>Tentang Dirgahayu</SectionLabel>
@@ -211,7 +211,7 @@ export default async function HomePage() {
       </section>
 
       {/* DUSUN */}
-      <section className="bg-white py-20 sm:py-28">
+      <section className="bg-white py-14 sm:py-20 lg:py-28">
         <div className="container-page">
           <div className="mb-12 grid gap-6 lg:grid-cols-[1fr_0.65fr] lg:items-end">
             <div>
@@ -275,7 +275,7 @@ export default async function HomePage() {
       </section>
 
       {/* POTENTIALS */}
-      <section className="bg-[#e8ede4] py-20 sm:py-28">
+      <section className="bg-[#e8ede4] py-14 sm:py-20 lg:py-28">
         <div className="container-page">
           <div className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div>
@@ -388,7 +388,7 @@ export default async function HomePage() {
       </section>
 
       {/* GALLERY */}
-      <section className="bg-white py-20 sm:py-28">
+      <section className="bg-white py-14 sm:py-20 lg:py-28">
         <div className="container-page">
           <div className="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div>

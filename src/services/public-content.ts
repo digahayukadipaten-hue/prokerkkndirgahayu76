@@ -5,7 +5,7 @@ const dusuns = [
   { id: "cilongkeang", slug: "cilongkeang", name: "Cilongkeang", punduh: "Pak Yaya Rohana" },
   { id: "trowek", slug: "trowek", name: "Trowek", punduh: " Pak Deni" },
   { id: "cipeusing", slug: "cipeusing", name: "Cipeusing", punduh: "Bu Risma" },
-  { id: "cijontang", slug: "cijontang", name: "Cijotang", punduh: "Mak Edah" },
+  { id: "cijotang", slug: "cijotang", name: "Cijotang", punduh: "Mak Edah" },
 ];
 
 type Official = { id: string; slug: string; fullName: string; positionTitle: string; photoUrl?: string | null; dusun: { name: string; slug: string } | null };
@@ -53,8 +53,8 @@ function createDusunGallery(slug: string, dusunName: string, filenames: string[]
 
 const farmerLeaders: [string, string, string][] = [
   ["Pak Misbah", "Palumbungan", "palumbungan"], ["Pak Ujang", "Trowek", "trowek"],
-  ["Pak Itang", "Cilongkeang", "cilongkeang"], ["Mak Edah", "Cijotang", "cijontang"],
-  ["Pak Enjang", "Gebrong", "gebrong"], ["Pak Ana", "Cipeusing", "cipeusing"],
+  ["Pak Itang", "Cilongkeang", "cilongkeang"], ["Mak Edah", "Cijotang", "cijotang"],
+  ["Pak Enjang", "Gekbrong", "gebrong"], ["Pak Ana", "Cipeusing", "cipeusing"],
 ];
 
 const officials: Official[] = [
@@ -68,7 +68,7 @@ const dusunDetails: Record<string, DusunDetail> = {
   palumbungan: { history: null, punduhPhotoPath: "/images/wilayah/punduh/punduh-palumbungan.jpeg", punduhSince: 2018, featuredCrops: ["Jagung", "Kacang Tanah", "Singkong"], neighborhoods: [{ rw: "001", rts: ["001", "002", "003"] }, { rw: "002", rts: ["004", "005", "006"] }], gallery: createDusunGallery("palumbungan", "Palumbungan", ["ppalumbungan (1).jpg", "ppalumbungan (2).jpg", "ppalumbungan (3).jpg", "ppalumbungan (4).jpg", "pmpalumbungan.JPG"]) },
   trowek: { history: null, punduhPhotoPath: "/images/wilayah/punduh/punduh-trowek.jpeg", punduhSince: 2017, featuredCrops: ["Padi", "Jagung"], neighborhoods: [{ rw: "003", rts: ["001", "002", "003"] }, { rw: "004", rts: ["004", "005", "006"] }], gallery: createDusunGallery("trowek", "Trowek", ["ptrowek (1).jpg", "ptrowek (2).jpg", "ptrowek (3).jpg", "ptrowek (4).jpg", "pmtrowek.JPG"]) },
   gebrong: { history: null, punduhPhotoPath: "/images/wilayah/punduh/punduh-gebrong.png", punduhSince: 2017, featuredCrops: ["Padi", "Jagung", "Kopi", "Kapol"], neighborhoods: [{ rw: "005", rts: ["001", "002"] }, { rw: "006", rts: ["003", "004"] }], gallery: createDusunGallery("gebrong", "Gekbrong", ["pgekbrong (1).jpg", "pgekbrong (2).jpg", "pgekbrong (3).jpg", "pgekbrong (4).jpg", "pmgekbrong.JPEG"]) },
-  cijontang: { history: null, punduhPhotoPath: "/images/wilayah/punduh/punduh-cijotang.png", punduhSince: 2014, featuredCrops: ["Kopi arabika", "Cabai"], neighborhoods: [{ rw: "007", rts: ["001", "002"] }, { rw: "008", rts: ["003", "004"] }], gallery: createDusunGallery("cijontang", "Cijotang", ["pcijotang1.jpg", "pcijotang2.jpg", "pcijotang3.jpg", "pmcijotang.PNG"]) },
+  cijotang: { history: null, punduhPhotoPath: "/images/wilayah/punduh/punduh-cijotang.png", punduhSince: 2014, featuredCrops: ["Kopi arabika", "Cabai"], neighborhoods: [{ rw: "007", rts: ["001", "002"] }, { rw: "008", rts: ["003", "004"] }], gallery: createDusunGallery("cijotang", "Cijotang", ["pcijotang1.jpg", "pcijotang2.jpg", "pcijotang3.jpg", "pmcijotang.PNG"]) },
   cipeusing: { history: null, punduhPhotoPath: "/images/wilayah/punduh/pcipeusing1.JPG", punduhSince: 2017, featuredCrops: ["Jagung pipil", "Jagung hibrida kering"], neighborhoods: [{ rw: "009", rts: ["001", "002", "003"] }, { rw: "010", rts: ["004", "005"] }], gallery: createDusunGallery("cipeusing", "Cipeusing", ["pcipeusing (1).JPG", "pcipeusing (2).JPG", "pmcipeusing.PNG"]) },
   cilongkeang: { history: null, punduhPhotoPath: "/images/wilayah/punduh/punduh-cilongkeang.jpeg", punduhSince: 2017, featuredCrops: ["Cabai"], neighborhoods: [{ rw: "011", rts: ["001", "002", "003"] }, { rw: "012", rts: ["004", "005"] }], gallery: createDusunGallery("cilongkeang", "Cilongkeang", ["pcilongkeang1.jpg", "pcilongkeang2.jpg", "pcilongkeang3.jpg", "pmcilongkeang.JPG"]) },
 };
@@ -157,6 +157,18 @@ const homeGallery: Gallery[] = [
   { id: "dokumentasi-0631", imagePath: "/images/galeri/IMG_0631.jpg", altText: "Warga mengikuti kegiatan bersama di Desa Dirgahayu", category: "Kegiatan desa", title: "Belajar dan berkegiatan bersama", description: null },
   { id: "dokumentasi-0820", imagePath: "/images/galeri/IMG_0820.jpg", altText: "Dokumentasi suasana dan kegiatan Desa Dirgahayu", category: "Kegiatan desa", title: "Dokumentasi desa", description: null },
   { id: "dokumentasi-8221", imagePath: "/images/galeri/IMG_8221.jpg", altText: "Dokumentasi kegiatan masyarakat di Desa Dirgahayu", category: "Kegiatan desa", title: "Kebersamaan warga", description: null },
+  { id: "dokumentasi-0587", imagePath: "/images/galeri/IMG_0587.png", altText: "Dokumentasi Desa Dirgahayu, foto 7", category: "Dokumentasi desa", title: "Dokumentasi desa 7", description: null },
+  { id: "dokumentasi-0975", imagePath: "/images/galeri/IMG_0975.png", altText: "Dokumentasi Desa Dirgahayu, foto 8", category: "Dokumentasi desa", title: "Dokumentasi desa 8", description: null },
+  { id: "dokumentasi-1446", imagePath: "/images/galeri/IMG_1446.png", altText: "Dokumentasi Desa Dirgahayu, foto 9", category: "Dokumentasi desa", title: "Dokumentasi desa 9", description: null },
+  { id: "dokumentasi-5343", imagePath: "/images/galeri/IMG_5343.png", altText: "Dokumentasi Desa Dirgahayu, foto 10", category: "Dokumentasi desa", title: "Dokumentasi desa 10", description: null },
+  { id: "dokumentasi-8440", imagePath: "/images/galeri/IMG_8440.png", altText: "Dokumentasi Desa Dirgahayu, foto 11", category: "Dokumentasi desa", title: "Dokumentasi desa 11", description: null },
+  { id: "dokumentasi-9870", imagePath: "/images/galeri/IMG_9870.png", altText: "Dokumentasi Desa Dirgahayu, foto 12", category: "Dokumentasi desa", title: "Dokumentasi desa 12", description: null },
+  { id: "dokumentasi-pmcipeusing", imagePath: "/images/galeri/pmcipeusing.png", altText: "Dokumentasi kegiatan di Dusun Cipeusing", category: "Dokumentasi desa", title: "Dokumentasi Dusun Cipeusing", description: null },
+  { id: "dokumentasi-pmgekbrong", imagePath: "/images/galeri/pmgekbrong.jpeg", altText: "Dokumentasi kegiatan di Dusun Gekbrong", category: "Dokumentasi desa", title: "Dokumentasi Dusun Gekbrong", description: null },
+  { id: "dokumentasi-pmcijotang", imagePath: "/images/galeri/pmcijotang.png", altText: "Dokumentasi kegiatan di Dusun Cijotang", category: "Dokumentasi desa", title: "Dokumentasi Dusun Cijotang", description: null },
+  { id: "dokumentasi-1433", imagePath: "/images/galeri/IMG_1433.png", altText: "Dokumentasi Desa Dirgahayu, foto 16", category: "Dokumentasi desa", title: "Dokumentasi desa 16", description: null },
+  { id: "dokumentasi-1443", imagePath: "/images/galeri/IMG_1443.png", altText: "Dokumentasi Desa Dirgahayu, foto 17", category: "Dokumentasi desa", title: "Dokumentasi desa 17", description: null },
+  { id: "dokumentasi-whatsapp-20261127", imagePath: "/images/galeri/WhatsApp%20Image%202026-11-27%20at%2012.15.29.jpeg", altText: "Dokumentasi Desa Dirgahayu", category: "Dokumentasi desa", title: "Dokumentasi desa", description: null },
 ];
 export async function getPublishedGalleries(): Promise<Gallery[]> { return homeGallery; }
 export async function getPublishedBusinesses(): Promise<Business[]> { return []; }
