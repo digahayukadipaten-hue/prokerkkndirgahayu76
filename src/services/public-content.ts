@@ -135,7 +135,7 @@ export async function getPublishedNewsArticle(_slug: string): Promise<null> { re
 export async function getPublishedAnnouncements(_limit?: number): Promise<{ slug: string; title: string; summary: string | null; publishedAt: Date }[]> { return []; }
 export async function getPublishedAnnouncement(_slug: string): Promise<null> { return null; }
 const potentialImages: Record<string, string> = {
-  "Kopi arabika": "/images/potensi/kopi-arabika.jpg",
+  "Kopi arabika": "/images/potensi/kopi-arabika.JPG",
   Cabai: "/images/potensi/cabai.png",
   Jagung: "/images/potensi/jagung.jpeg",
 };
